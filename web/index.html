@@ -1,0 +1,148 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gifnar Legacy — Moment Generator</title>
+  <meta name="description" content="Generate short, shareable legacy moments inspired by service, family, and faith." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="glow"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="sigil" aria-hidden="true">
+        <span class="ring"></span>
+        <span class="core"></span>
+        <span class="spark"></span>
+      </div>
+      <div class="brand-text">
+        <div class="kicker">Service • Family • Legacy</div>
+        <h1>Gifnar Legacy</h1>
+        <p class="subtitle">Generate a short “legacy moment” story you can share.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="left">
+          <h2>📜 Today’s Moment</h2>
+          <p class="muted">Tap generate. Tweak the tone. Copy or save.</p>
+        </div>
+
+        <div class="right controls">
+          <label class="field">
+            <span class="label">Tone</span>
+            <select id="tone">
+              <option value="warm" selected>Warm</option>
+              <option value="epic">Epic</option>
+              <option value="funny">Funny</option>
+              <option value="scripture">Scripture</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="label">Length</span>
+            <select id="length">
+              <option value="short" selected>Short</option>
+              <option value="medium">Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <article class="story-card" aria-live="polite">
+        <div class="story-meta">
+          <span class="chip" id="chipTone">Warm</span>
+          <span class="chip" id="chipLength">Short</span>
+          <span class="chip chip-soft" id="chipStamp"></span>
+        </div>
+
+        <div class="story-text" id="storyText">
+          Click <strong>Generate</strong> to create your first legacy moment.
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btnGenerate">✨ Generate</button>
+          <button class="btn" id="btnCopy">📋 Copy</button>
+          <button class="btn" id="btnSave">💾 Save</button>
+          <button class="btn" id="btnDownload">⬇️ Download .txt</button>
+        </div>
+
+        <div class="saved">
+          <div class="saved-head">
+            <h3>Saved Moments</h3>
+            <button class="btn tiny danger" id="btnClearSaves" title="Clear saved moments">Clear</button>
+          </div>
+          <div id="savedList" class="saved-list"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="left">
+          <h2>🧩 Personalize</h2>
+          <p class="muted">Optional: add details to make it match your day.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span class="label">Who</span>
+          <input id="who" type="text" placeholder="e.g., Mike and his son" />
+        </label>
+
+        <label class="field">
+          <span class="label">Where</span>
+          <input id="where" type="text" placeholder="e.g., Houston Food Bank" />
+        </label>
+
+        <label class="field">
+          <span class="label">Act of Service</span>
+          <input id="service" type="text" placeholder="e.g., sorting food and loading boxes" />
+        </label>
+
+        <label class="field">
+          <span class="label">Virtue</span>
+          <input id="virtue" type="text" placeholder="e.g., compassion, steadiness, courage" />
+        </label>
+
+        <label class="field span2">
+          <span class="label">Optional line to weave in</span>
+          <input id="customLine" type="text" placeholder="e.g., 'Not for applause—just for people.'" />
+        </label>
+      </div>
+
+      <div class="actions row">
+        <button class="btn" id="btnUseDetails">🪶 Use these details</button>
+        <button class="btn ghost" id="btnResetDetails">↩️ Reset</button>
+      </div>
+
+      <p class="hint">
+        Tip: leave fields blank if you want fully-random stories.
+      </p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <span>Built for offline use • Single-file friendly • No trackers</span>
+        <span class="dot">•</span>
+        <span>“Steel may win battles—service wins the war against time.”</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
